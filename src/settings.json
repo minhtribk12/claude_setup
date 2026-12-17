@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv sync *)",
+      "Bash(ruff *)",
+      "Bash(mypy *)",
+      "Bash(pytest *)",
+      "Bash(mkdir *)",
+      "Bash(python -m pytest *)",
+      "Bash(python -m ruff *)",
+      "Bash(source .venv/bin/activate)",
+      "Bash(. .venv/bin/activate)",
+      "Bash(source */.venv/bin/activate)",
+      "Bash(. */.venv/bin/activate)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git rebase *)",
+      "Bash(git checkout -- *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
+      "Bash(git branch -D *)",
+      "Bash(sam deploy *)",
+      "Bash(terraform apply *)",
+      "Bash(terraform destroy *)",
+      "Bash(aws *)",
+      "Bash(docker push *)",
+      "Bash(pip install *)",
+      "Bash(npm install *)",
+      "Bash(uv add *)",
+      "Bash(uv remove *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(chown *)",
+      "Bash(echo *>> .env*)",
+      "Bash(sudo *)",
+      "Bash(ssh *)",
+      "Bash(scp *)",
+      "Bash(rsync *)",
+      "Bash(crontab *)",
+      "Bash(systemctl *)",
+      "Bash(service *)",
+      "Bash(git reset --hard*)",
+      "Bash(git reset * --hard*)",
+      "Bash(git branch -d *)",
+      "Bash(git branch --delete *)",
+      "Bash(git tag -d *)",
+      "Bash(git tag --delete *)",
+      "Bash(git stash clear*)",
+      "Bash(git remote add *)",
+      "Bash(git remote set-url *)",
+      "Bash(git remote remove *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr close *)",
+      "Bash(gh pr comment *)",
+      "Bash(gh pr review *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue close *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh issue edit *)",
+      "Bash(gh issue delete *)",
+      "Bash(gh repo delete *)",
+      "Bash(gh release create *)",
+      "Bash(npm publish *)",
+      "Bash(uv publish *)",
+      "Bash(twine upload *)",
+      "Bash(poetry publish *)",
+      "Bash(sam delete *)",
+      "Bash(kubectl delete *)",
+      "Bash(gcloud *)",
+      "Bash(az *)",
+      "Bash(gh api *)",
+      "Bash(gh release delete *)",
+      "Bash(gh repo create *)",
+      "Bash(gh secret *)",
+      "Bash(docker system prune*)",
+      "Bash(docker volume rm *)",
+      "Bash(cargo publish*)",
+      "Bash(python -m twine upload *)",
+      "Bash(redis-cli FLUSHALL*)",
+      "Bash(git filter-branch *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(!.env.sample)",
+      "Read(!.env.template)",
+      "Read(./secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.pypirc)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.kube/**)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/hooks/**)"
+    ],
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "~/claude-tasks"
+    ]
+  },
+  "model": "fable",
+  "outputStyle": "communicate",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "onFailure": "block",
+            "command": "python3 \"$HOME/.claude/hooks/git_guard.py\""
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "onFailure": "block",
+            "command": "python3 \"$HOME/.claude/hooks/destructive_guard.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": false,
+    "superpowers@claude-plugins-official": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": false,
+    "i-have-adhd@i-have-adhd": false,
+    "diagram-design@diagram-design": true
+  },
+  "extraKnownMarketplaces": {
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "skipWorkflowUsageWarning": true,
+  "theme": "light",
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Org-specific CLIs**: None configured"
+    ]
+  },
+  "skillOverrides": {
+    "deep-review": "user-invocable-only",
+    "requirement-review": "user-invocable-only",
+    "multi-agent-workflow": "user-invocable-only",
+    "plan-tasks": "user-invocable-only",
+    "validate-task": "user-invocable-only",
+    "progress-report": "user-invocable-only",
+    "communicate": "off"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "worktree": {
+    "baseRef": "head"
+  }
+}

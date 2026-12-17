@@ -1,0 +1,34 @@
+# `pre-commit install` then also installs the commit-msg hook.
+default_install_hook_types: [pre-commit, commit-msg]
+# Without this every hook would also run at the commit-msg stage.
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      # Runs from .venv so mypy has the pinned version and sees the installed dependencies.
+      - id: mypy
+        name: mypy
+        entry: .venv/bin/mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: todo-ticket
+        name: to-do names a ticket
+        entry: python3 scripts/check_todo.py
+        language: system
+        types: [text]
+        exclude: \.md$
+      - id: commit-msg-clean
+        name: commit message names no assistant
+        entry: python3 scripts/check_commit_msg.py
+        language: system
+        stages: [commit-msg]

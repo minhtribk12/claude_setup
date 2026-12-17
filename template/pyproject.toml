@@ -1,0 +1,62 @@
+[project]
+name = "package-name"
+version = "0.1.0"
+description = "<one sentence>"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# ruff matches the rev in .pre-commit-config.yaml so both give the same result.
+dev = ["ruff==0.17.7", "mypy", "pytest>=9", "pytest-cov", "pytest-socket", "pre-commit", "pip-audit"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["*.md"]  # ruff would also format Python blocks inside markdown
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "I", "B", "UP",  # errors, unused names, import order, likely bugs, current syntax
+    "N",        # PEP 8 names
+    "ANN",      # type hints on every function; ANN401 makes each Any carry a noqa with its reason
+    "T20",      # no print(); use logging
+    "PLR0915",  # function size, counted in statements: ruff has no lines-per-function rule
+    "C901",     # branching per function
+    "ERA001",   # commented-out code: delete it
+    "BLE001",   # catch only what you can handle, not a bare Exception
+    "S110", "S112",  # no except that silently passes or continues
+    "S105", "S106", "S107",  # no password or token written in code
+    "S608",     # no SQL built from strings; use parameters
+    "PGH003", "PGH004", "RUF100",  # "type: ignore" and noqa name their code; an unused noqa goes
+]
+# G004 stays off: this owner logs with f-strings.
+
+[tool.ruff.lint.pylint]
+max-statements = 40  # about 50 lines once blank lines and a docstring are counted
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "scripts"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+strict = true  # unknown markers and config keys fail
+# --disable-socket fails any test that opens a real network connection.
+addopts = "--import-mode=importlib --disable-socket"
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
