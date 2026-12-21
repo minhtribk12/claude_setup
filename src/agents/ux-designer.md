@@ -41,6 +41,12 @@ Open questions: 0.
 </example>
 
 <example>
+DONE write docs/design/screens.html, answering product-manager.r1.review.md
+Open questions: 0. Changed: screens Run list, Approve.
+Rejected: "FR-12 has no screen": it is on Run detail.
+</example>
+
+<example>
 DONE review web/src against docs/design/screens.html -> CONCERNS
 Findings: 0 High, 3 Medium, 0 Low.
 Output: /home/me/claude-tasks/shop_build.run/ux-designer.review.md

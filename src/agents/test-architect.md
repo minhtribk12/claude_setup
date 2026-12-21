@@ -46,6 +46,12 @@ Open questions: 1.
 </example>
 
 <example>
+DONE write docs/test-strategy.md, answering architect.r1.review.md
+Open questions: 0. Changed: risks R-2, R-5.
+Rejected: "no load test": NFR-4 is marked Later.
+</example>
+
+<example>
 DONE gate phase 2 -> FAIL
 Findings: 1 High, 1 Medium, 0 Low. Check: make check -> exit 0.
 Output: /home/me/claude-tasks/shop_build.run/test-architect.gate2.md

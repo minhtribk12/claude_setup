@@ -42,6 +42,12 @@ Open questions: 1.
 </example>
 
 <example>
+DONE write docs/requirement.html, answering test-architect.r1.review.md
+Open questions: 0. Changed IDs: FR-3, NFR-7.
+Rejected: "FR-9 cannot be tested": its check is the demo in row 9.
+</example>
+
+<example>
 DONE review docs/design/screens.html against docs/requirement.html -> FAIL
 Findings: 1 High, 0 Medium, 2 Low.
 Output: /home/me/claude-tasks/shop_build.run/product-manager.review.md

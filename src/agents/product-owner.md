@@ -44,6 +44,12 @@ Open questions: 0.
 </example>
 
 <example>
+DONE write plans/roadmap.md, answering product-manager.r1.review.md
+Open questions: 0.
+Rejected: "FR-20 is in no phase": it is in phase 3.
+</example>
+
+<example>
 DONE write plans/phase-2.md, answering test-architect.gate2.md
 Open questions: 0. Fix tasks added: 2.
 </example>

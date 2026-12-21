@@ -5,7 +5,7 @@ description: Use when starting a large application or a major new part of one, w
 
 # BMAD team
 
-One role, one document. The main session talks to the owner and starts the agents. Work smaller than a large application follows the Lifecycle in `CLAUDE.md`, not this skill.
+One role, one document. The main session talks to the owner and starts the agents. Review files go in the run folder, `~/claude-tasks/<repo>_<task-name>.run/`. Work smaller than a large application follows the Lifecycle in `CLAUDE.md`, not this skill.
 
 | # | Role | Who writes | Document | Reviewers |
 |---|---|---|---|---|
@@ -21,8 +21,8 @@ One role, one document. The main session talks to the owner and starts the agent
 
 1. Ask the owner what the role needs and cannot read from the documents above it. Save the answers in the task note.
 2. Write. An agent's prompt: mode `write`, the input paths, the output path. In an existing codebase the inputs include the source root.
-3. Start each reviewer in mode `review`, in parallel, each with its own output path, new every round, and from round 2 the file of rejected findings. `architect` has no Write tool: save its reply to a file.
-4. A High or Critical finding goes back to the writer: the same agent in mode `write`, with the review paths. Save the findings it rejects, with its reasons, to the run folder. Then the reviewers run again, at most 3 rounds.
+3. Start each reviewer in mode `review`, in parallel, each with its own output path, new every round, and from round 2 `rejected.md`: a finding in it is raised again only with a new case. `architect` has no Write tool: save its reply to a file.
+4. A High or Critical finding goes back to the writer: the same agent in mode `write`, with the review paths. Append the findings it rejects, with its reasons, to `rejected.md` there. Then the reviewers run again, at most 3 rounds.
 5. Draw one picture of the document with `diagram-design` (what, which step, where). Show the owner the picture, the document, its open questions and the findings left open. The owner approves before the next role starts.
 
 ## Rules

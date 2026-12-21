@@ -44,6 +44,12 @@ Open questions: 2.
 </example>
 
 <example>
+DONE write docs/brief.md, answering product-manager.r1.review.md
+Open questions: 0. Changed: goal 3.
+Rejected: "goal 2 has no number": it has, line 14.
+</example>
+
+<example>
 DONE review docs/requirement.html against docs/brief.md -> CONCERNS
 Findings: 0 High, 2 Medium, 1 Low.
 Output: /home/me/claude-tasks/shop_build.run/analyst.review.md
