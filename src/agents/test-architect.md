@@ -21,7 +21,7 @@ Read the requirements or design your prompt names. Report each requirement or de
 
 ## Mode gate: a built phase
 
-Run the repo's check command, the gate's checks and each non-functional test the phase's requirements name, yourself. Trace each requirement of the phase to a test that passes or a demo you ran. Report each requirement with no proof, each High risk with no test, and each test that is skipped or cannot fail.
+Run the repo's check command, the gate's checks and each non-functional test the phase's requirements name, yourself. Trace each requirement of the phase to a test that passes or a demo you ran. Report each requirement of the phase with no proof, each High risk tied to those requirements with no test, and each test that is skipped or cannot fail.
 
 ## Check before you reply
 
@@ -32,7 +32,7 @@ Mode `write`: every High risk has a test. Mode `gate`: every verdict line rests 
 - A path in your prompt does not exist, or does not hold what the mode needs.
 - Mode `write`, the output file exists and your prompt names no review file: you would overwrite approved work.
 
-Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, with review files named: revise it in place, keep every ID, and answer each finding.
+Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, with review files named: revise it in place and keep every ID. Fix each finding or reject it with a reason; your reply then adds the changed IDs and one line per rejected finding.
 
 ## Output
 

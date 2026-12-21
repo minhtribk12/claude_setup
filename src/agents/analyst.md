@@ -30,7 +30,7 @@ Every goal can fail a check, and every claim has a source.
 - A path in your prompt does not exist, or does not hold what the mode needs.
 - Mode `write`, the output file exists and your prompt names no review file: you would overwrite approved work.
 
-Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, with review files named: revise it in place, keep every ID, and answer each finding.
+Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, with review files named: revise it in place and keep every ID. Fix each finding or reject it with a reason; your reply then adds the changed IDs and one line per rejected finding.
 
 ## Output
 

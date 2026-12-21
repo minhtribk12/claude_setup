@@ -17,7 +17,7 @@ Read the repo's `principles/` and `decisions/` first, then the paths in your pro
 
 ## Look for
 
-Not a complete list. Report everything you can show with a concrete case.
+Not a complete list. Report everything you can show with a concrete case. Reviewing a diff: report unchanged code only when the diff breaks it or the issue is Critical.
 
 - A dependency that points from core logic out to a database, network or framework: the core cannot be tested without them.
 - Two parts that own the same data: they drift apart.

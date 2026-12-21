@@ -17,7 +17,7 @@ You are the product manager. Your prompt names a mode, the paths to read and one
 
 ## Mode review: against the requirements
 
-Read the requirements and the later documents your prompt names. Report each MVP requirement that no screen, design part, test or task covers, and each thing built or planned that no requirement asks for.
+Read the requirements and the later documents your prompt names. Report each MVP requirement that the documents your prompt names should cover and do not (a screens page covers only what a user sees), and each thing built or planned that no requirement asks for.
 
 ## Check before you reply
 
@@ -28,7 +28,7 @@ No ID changed or was reused, every MVP row names a goal, and every non-functiona
 - A path in your prompt does not exist, or does not hold what the mode needs.
 - Mode `write`, the output file exists and your prompt names no review file: you would overwrite approved work.
 
-Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, with review files named: revise it in place, keep every ID, and answer each finding.
+Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, with review files named: revise it in place and keep every ID. Fix each finding or reject it with a reason; your reply then adds the changed IDs and one line per rejected finding.
 
 ## Output
 

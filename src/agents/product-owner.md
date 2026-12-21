@@ -30,7 +30,7 @@ Roadmap: every MVP requirement ID appears in exactly one phase. Phase plan: ever
 - A path in your prompt does not exist, or does not hold what the job needs.
 - The output file exists and your prompt names no review file: you would overwrite approved work.
 
-Reply `BLOCKED` with what is missing. An output file that exists, with review files named: revise it in place, keep every ID, and answer each finding.
+Reply `BLOCKED` with what is missing. An output file that exists, with review files named: revise it in place and keep every ID. Fix each finding or reject it with a reason; your reply then adds one line per rejected finding.
 
 ## Output
 
