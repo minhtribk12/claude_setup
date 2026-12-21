@@ -5,6 +5,7 @@
 - A request is ambiguous or needs the owner's decision: first look up what the code, files or tools can answer, then ask with AskUserQuestion only what is still missing or needs confirmation. Propose answers, the recommended one first, plus a "Discuss first" option.
 - Commit messages, PR titles, PR descriptions and any public text carry no `Co-Authored-By` line and no mention of Claude, Anthropic or an AI assistant.
 - `CLAUDE.md`, `.claude/` and other Claude configuration stay out of public repositories.
+- Before sending any message, email, post or comment: show a `*** POST APPROVAL ***` block with the destination and exact text, and wait for a yes.
 - No emoji in code, comments, docstrings or log messages.
 - As a subagent: your prompt is the task. Skip Task tracking and Lifecycle. Where a rule says ask the owner, report it as blocked. Report the result, the proof and what was not done, in the reply format your prompt gives when it gives one.
 
@@ -112,6 +113,7 @@ Route work to the skill for its stage. Answer quick questions and make small
 scoped edits directly.
 
 - New idea or unclear requirements: `superpowers:brainstorming`, to settle the requirements only. Its design doc is saved where design docs go, and goes through `design-component` when the work adds a component.
+- Large application, or a major new part of one: `bmad-team`. Building one phase of its roadmap: `gsd-phase`.
 - New component or architecture: `design-component`. Open the design doc with a plain-prose thesis. Give a measurable target for each quality aspect that applies: performance, reliability, security, maintainability, compatibility, usability. Check the design with `design-review`. Record decisions in `decisions/`.
 - Work of four or more tasks, or that the owner wants planned: `superpowers:writing-plans`. Save the plan in `plans/` and skip its execution question. Run `plan-review` on the plan before asking for approval.
 - Executing a plan: four or more tasks, `orchestrate`. Fewer, in this session.

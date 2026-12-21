@@ -18,13 +18,13 @@ MAX_SKILL_LINES = 500
 MAX_DESCRIPTION_CHARS = 1536
 EMPHASIS = re.compile(r"\b(NEVER|ALWAYS|MUST|CRITICAL|IMPORTANT|PROACTIVELY|IMMEDIATELY)\b")
 # Files written for this setup. Third-party files kept unchanged are exempt.
-OWN_SKILLS = ("review-loop", "plan-review", "handoff", "orchestrate", "deep-review", "design-component", "design-review", "grilling", "propose-fix", "requirement-review")
+OWN_SKILLS = ("review-loop", "plan-review", "handoff", "orchestrate", "deep-review", "design-component", "design-review", "grilling", "propose-fix", "requirement-review", "bmad-team", "gsd-phase")
 BACKTICKED_NAME = re.compile(r"`([a-z][a-z0-9-]*(?::[a-z0-9-]+)?)`")
 # Backticked words in src/CLAUDE.md that are git words or sample text, not skills.
 NOT_SKILLS = frozenset({"status", "diff", "log", "branch", "add", "commit", "rebase", "push", "merge", "main", "master", "abc123", "file:line"})
 # Skills named in src/CLAUDE.md that live in another repo and are linked into ~/.claude/skills.
 EXTERNAL_SKILLS = frozenset({"evaluate"})
-AGENT_NAME = re.compile(r"`((?:[a-z]+-)*(?:reviewer|worker|validator|optimizer)|architect|planner)`")
+AGENT_NAME = re.compile(r"`((?:[a-z]+-)*(?:reviewer|worker|validator|optimizer|architect|manager|owner|designer)|analyst|planner)`")
 
 
 def frontmatter(path: Path) -> dict[str, str] | None:
