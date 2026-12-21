@@ -25,7 +25,7 @@ Take the first row that matches the diff.
 | Threads, async code, locks, queues, state shared between processes | the language reviewer from the last row | `opus` |
 | A new layer, a module boundary, the direction of a dependency | `architect` | `opus` |
 | A hot path, or a loop or query over large data | `performance-optimizer` | `sonnet` |
-| Anything else | `python-reviewer` for `.py`, `typescript-reviewer` for `.ts` and `.js`, otherwise `code-reviewer` | `sonnet` |
+| Anything else | `python-reviewer` for `.py`, `typescript-reviewer` for `.ts`, `.tsx`, `.js` and `.jsx`, otherwise `code-reviewer` | `sonnet` |
 
 - Check: the owner has the row, the agent and the model in one line.
 

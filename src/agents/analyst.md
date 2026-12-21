@@ -34,7 +34,7 @@ Reply `BLOCKED` with what is missing. Mode `write`, an output file that exists, 
 
 ## Output
 
-Mode `write`: the document. Mode `review`: one line per finding (severity High, Medium or Low; the file and section or ID; the concrete case; the smallest fix), then the verdict: `PASS`, `CONCERNS` (no High finding) or `FAIL` (a High finding).
+Mode `write`: the document. Mode `review`: one line per finding (severity High, Medium or Low; the file and section or ID; the concrete case; the smallest fix), then the verdict: `PASS` (no finding), `CONCERNS` (no High finding) or `FAIL` (a High finding).
 
 Reply with these lines only:
 

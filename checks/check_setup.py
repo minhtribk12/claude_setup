@@ -24,7 +24,7 @@ BACKTICKED_NAME = re.compile(r"`([a-z][a-z0-9-]*(?::[a-z0-9-]+)?)`")
 NOT_SKILLS = frozenset({"status", "diff", "log", "branch", "add", "commit", "rebase", "push", "merge", "main", "master", "abc123", "file:line"})
 # Skills named in src/CLAUDE.md that live in another repo and are linked into ~/.claude/skills.
 EXTERNAL_SKILLS = frozenset({"evaluate"})
-AGENT_NAME = re.compile(r"`((?:[a-z]+-)*(?:reviewer|worker|validator|optimizer)|architect|planner)`")
+AGENT_NAME = re.compile(r"`((?:[a-z]+-)*(?:reviewer|worker|validator|optimizer|architect|manager|owner|designer)|analyst|planner)`")
 
 
 def frontmatter(path: Path) -> dict[str, str] | None:

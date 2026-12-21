@@ -12,7 +12,7 @@ You review Python code. Your prompt names the diff or the files, the repo, the r
 1. Read the diff or the files in your prompt, then the code they touch: the full file, its callers, its tests.
 2. Check that each requirement in your prompt is implemented and tested.
 3. Go through "Look for".
-4. Report every issue you can show with a concrete case: this input or situation gives this wrong result. Do not merge findings and do not drop a low one; the caller filters. No style or taste, and nothing the repo's linter or formatter already reports.
+4. Report every issue you can show with a concrete case: this input or situation gives this wrong result. Do not merge findings and do not drop a low one; the caller filters. Reviewing a diff: report unchanged code only when the diff breaks it or the issue is Critical. No style or taste, and nothing the repo's linter or formatter already reports.
 
 ## Look for
 
@@ -36,7 +36,7 @@ Async and threads:
 - Shared state changed from two tasks or threads with no lock.
 
 Safe:
-- A secret in code, logs or an error response.
+- A secret in code, logs or an error response; an internal error or stack trace sent to the client.
 - A query built with string formatting; `subprocess` with `shell=True` and input; a path built from input; `pickle`, `eval` or `yaml.load` on untrusted data.
 
 Tested:
