@@ -112,6 +112,7 @@ Route work to the skill for its stage. Answer quick questions and make small
 scoped edits directly.
 
 - New idea or unclear requirements: `superpowers:brainstorming`, to settle the requirements only. Its design doc is saved where design docs go, and goes through `design-component` when the work adds a component.
+- Large application, or a major new part of one: `bmad-team`. Building one phase of its roadmap: `gsd-phase`.
 - New component or architecture: `design-component`. Open the design doc with a plain-prose thesis. Give a measurable target for each quality aspect that applies: performance, reliability, security, maintainability, compatibility, usability. Check the design with `design-review`. Record decisions in `decisions/`.
 - Work of four or more tasks, or that the owner wants planned: `superpowers:writing-plans`. Save the plan in `plans/` and skip its execution question. Run `plan-review` on the plan before asking for approval.
 - Executing a plan: four or more tasks, `orchestrate`. Fewer, in this session.

@@ -1,0 +1,26 @@
+---
+name: gsd-phase
+description: Use when building one phase of an approved roadmap, when an approved design is too large to plan and build in one piece, or when the owner asks for GSD or a phase loop.
+---
+
+# GSD phase loop
+
+One phase is a thin slice that runs end to end, on its own branch. In BMAD terms a phase is a story and its tasks are its build plan. The roadmap file holds each phase's status. No roadmap yet: start `product-owner` in mode `write` for it, and the owner approves it.
+
+For each phase of the roadmap:
+
+1. Discuss: ask the owner what this phase still leaves open. Save the answers in the task note.
+2. Plan: start `product-owner` in mode `write` for the phase plan, saved in `plans/`. Inputs: the roadmap, the requirements, the design pages, the test strategy, the task note, the source root. Run `plan-review`. The owner approves the plan.
+3. Execute: run `orchestrate` on the plan. From here to step 4 the main session reads no source file.
+4. Verify: start `test-architect` in mode `gate`. Inputs: the phase plan, the requirements, the test strategy, the source and test roots, the base commit of the phase.
+   - A phase with screens: also start `ux-designer` in mode `review` on the built interface.
+   - `FAIL`: start `product-owner` in mode `write` on the plan, with the gate file as the review path, to add one fix task per High finding; go to step 3.
+   - `CONCERNS`: the owner decides which findings to fix now.
+   - `PASS`: show the owner the phase working, with the demo the roadmap names.
+5. Ship: the owner approves the merge. In the roadmap, set the phase's status to done and change nothing else. Each finding left open becomes a roadmap item, through `product-owner`, or is dropped with the owner's reason. Record the decisions made in the task note.
+
+## Rules
+
+- A phase that does not end in something the owner can see working is cut the wrong way: change the roadmap.
+- A finding that changes a requirement or the design goes back to the role that owns that document (`bmad-team`).
+- Before the context fills, save the task note with `handoff` and stop. A new session resumes from the note and the roadmap alone.
